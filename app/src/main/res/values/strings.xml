@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HaxadAI</string>
+    <string name="nav_chat">চ্যাট</string>
+    <string name="nav_models">মডেল</string>
+    <string name="nav_explore">এক্সপ্লোর</string>
+    <string name="hint_message">একটি বার্তা লিখুন…</string>
+    <string name="btn_send">পাঠান</string>
+    <string name="btn_stop">বন্ধ করুন</string>
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="no_model">কোনো মডেল লোড করা নেই</string>
+    <string name="add_model">+ মডেল যোগ করুন</string>
+    <string name="model_manager">মডেল ম্যানেজার</string>
+    <string name="settings">সেটিংস</string>
+    <string name="system_prompt">System Prompt</string>
+    <string name="temperature">Temperature</string>
+    <string name="max_tokens">সর্বোচ্চ টোকেন</string>
+    <string name="explore_title">মডেল খুঁজুন</string>
+    <string name="haxad_tagline">আপনার ডিভাইসে AI — সম্পূর্ণ অফলাইন</string>
+</resources>

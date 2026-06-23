@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface"
+        app:elevation="0dp">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            style="@style/ToolbarStyle"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Result image -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/bg_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <ImageView
+                    android:id="@+id/ivResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="🎨\n\nছবি এখানে দেখাবে"
+                    android:textColor="@color/text_hint"
+                    android:textSize="14sp"
+                    android:gravity="center" />
+            </androidx.cardview.widget.CardView>
+
+            <!-- Status -->
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Progress -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Prompt input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="প্রম্পট (ইংরেজিতে লিখুন)"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/primary"
+                app:hintTextColor="@color/text_secondary"
+                android:layout_marginBottom="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minLines="2"
+                    android:textColor="@color/text_primary"
+                    android:inputType="textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Negative prompt -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Negative Prompt"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/bg_card"
+                app:hintTextColor="@color/text_hint"
+                android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNegPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:inputType="textMultiLine" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Steps -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvSteps" android:textColor="@color/text_secondary" android:textSize="13sp" android:layout_marginBottom="4dp" />
+            <com.google.android.material.slider.Slider android:id="@+id/sliderSteps" android:layout_width="match_parent" android:layout_height="wrap_content" android:valueFrom="5" android:valueTo="50" android:stepSize="1" app:thumbColor="@color/primary" app:trackColorActive="@color/primary" android:layout_marginBottom="12dp" />
+
+            <!-- CFG Scale -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvCfg" android:textColor="@color/text_secondary" android:textSize="13sp" android:layout_marginBottom="4dp" />
+            <com.google.android.material.slider.Slider android:id="@+id/sliderCfg" android:layout_width="match_parent" android:layout_height="wrap_content" android:valueFrom="1" android:valueTo="20" android:stepSize="0.5" app:thumbColor="@color/primary" app:trackColorActive="@color/primary" android:layout_marginBottom="12dp" />
+
+            <!-- Seed -->
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Seed (ফাঁকা = random)" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" app:boxStrokeColor="@color/bg_card" app:hintTextColor="@color/text_hint" android:layout_marginBottom="20dp">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSeed" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:textColor="@color/text_primary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <Button android:id="@+id/btnGenerate" android:layout_width="match_parent" android:layout_height="56dp" android:text="🎨 তৈরি করুন" android:textSize="16sp" android:textStyle="bold" android:backgroundTint="@color/primary" app:cornerRadius="16dp" android:layout_marginBottom="8dp" android:enabled="false" />
+            <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="48dp" android:text="💾 সংরক্ষণ করুন" android:textSize="14sp" android:backgroundTint="@color/bg_card" android:textColor="@color/text_primary" app:cornerRadius="14dp" android:visibility="gone" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
